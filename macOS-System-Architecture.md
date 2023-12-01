@@ -1,22 +1,22 @@
 ## Overview
 This is a high level refresher and is **not** exhaustive. macOS is no different from other operating systems in that it has a user space / kernel space boundary enforced by security controls. Fundamentally macOS boils down to the XNU hybrid kernel consisting of BSD and Mach components. 
 
-### XNU (X is Not Unix) the kernel
+## XNU (X is Not Unix) the kernel
 > The *incomplete* XNU source code can be found on Apple's Open Source Software Distributions account on GitHub: https://github.com/apple-oss-distributions/xnu.
 
 XNU is the hybrid heart (kernel) of macOS consisting of BSD and the Mach microkernel. A brief overview of each of these components is listed below and shown in the above diagram. 
 
-#### Mach
+### Mach
 > TODO: A detailed Mach / BSD diagram would be *awesome*!
 
 Mach's role in the hybrid kernel architecture is multifaceted in that it provides abstractions from "process execution" to IOKit drivers to time primitives. Fundamentally, processes on macOS (exposed by the BSD side of the kernel) are made up of Mach Tasks / Threads. This tight relationship is exposed further by IPC primitives like ports, which facilitate secure communication channels for data exchange between tasks.
 
-#### BSD
+### BSD
 This is the primary section we're interested in here as it implements the **KAuth (Kernel Authorizatuon)** KPI, **BSM (Basic Security Module)**, and **MACF (Mandatory Access Control Framework)**. BSD's role in the kernel is also pretty vast. It exposes POSIX compliance via the BSD system call table, processes/threads, file permissions, etc in addition to manging system resources and the implementation of the file system ([APFS as of 2017](https://www.apple.com/newsroom/2017/09/macos-high-sierra-now-available-as-a-free-update/#:~:text=Apple%20File%20System%20(APFS)) with the introduction of 10.13 High Sierra). Additionally, here you'll notice each part of the BSD component registering their scopes to BSM using `kauth_register_scope`.
 
 
-### User space → kernel space communication
-Userspace has a few primary ways to communicate with the kernel (hands wave):
+## User space → kernel space communication
+User space has a few primary ways to communicate with the kernel (hands wave):
 
 * **User Space → Process → Thread → IPC → System Call → Trap → Kernel Space**
 * **User Space → Process → Thread → Exception → Trap → Kernel Space**
@@ -27,10 +27,10 @@ Userspace has a few primary ways to communicate with the kernel (hands wave):
 ![macOS Architecture Overview](https://github.com/redcanaryco/mac-monitor/assets/22716543/f40260fe-52e1-457e-9c75-1e2b6e90e30d)
 
 
-### System Boot: Security In-depth
+## System Boot: Security In-depth
 We're including this section as brief overview for legacy data sources reliant on Kernel Extensions (KEXTs). KEXTs are denied from loading by the default LocalPolicy object on AppleSilicon (signed by the Secure Enclave) and the T2 chip on Intel. Apple Platforms leverage a defense in-depth approach for their secure boot (iBoot) implementation. Starting with hardware each stage in the boot chain validates the next. iBoot exists to help thwart downgrade attacks, boot time infection, and maintain system integrity. Changing the boot security level of macOS requires booting into recoveryOS (which can have it's own password).
 
-#### [Apple Silicon](https://support.apple.com/guide/security/boot-modes-sec10869885b/web)
+### [Apple Silicon](https://support.apple.com/guide/security/boot-modes-sec10869885b/web)
 > These settings can be modified with ["Startup Security Utility"](https://support.apple.com/guide/mac-help/change-security-settings-startup-disk-a-mac-mchl768f7291/mac) in recoveryOS. To boot into recoveryOS on Apple Silicon hold the power button until you see a logo. You can then set the Security Policy for the boot disk.
 
 * (*Default*) **Full Security**: Similar to the iOS boot process -- only allows booting the latest installed OS (disallows downgrades). Utilizes a personalized OS signature from Apple -- requires an internet connection at OS install time. Signatures are personalized when they include a specific [ECID (Exclusive Chip Identifier)](https://support.apple.com/guide/security/aside/sec21774ef95/1/web/1).
@@ -41,7 +41,7 @@ We're including this section as brief overview for legacy data sources reliant o
     * Allow loading of notarized kernel extensions.
     * Allow remote management of kernel extensions and automatic software updates.
 
-#### Intel
+### Intel
 > These settings can be modified with "Startup Security Utility" in recoveryOS. To boot into recoveryOS [on Intel hold (⌘ + R)](https://support.apple.com/en-us/102603#:~:text=Intel%2Dbased%20Mac-,Command%20(%E2%8C%98)%2DR,-%3A%20Start%20up%20from) until you see a logo.
 
 * (Default) **Full Security**: Similar to the iOS boot process -- only allows booting the latest installed OS (disallows downgrades). Utilizes personalized OS signature from Apple servers -- requires an internet connection at OS install time. 
