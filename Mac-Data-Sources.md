@@ -1,8 +1,3 @@
-# Mac Security Data Sources
-
-## Summary
-There a lot of data sources on macOS that're directly available to researchers. Here we'll first walk through a brief survey of what's currently available before diving into our primary topic: Endpoint Security Extension telemetry generation.
-
 ## Common Data Sources
 While many of these data sources are well known we'll quickly review some of the most common ones here:
 
