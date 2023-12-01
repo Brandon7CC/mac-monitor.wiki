@@ -1,5 +1,4 @@
-
-## macOS Architecture
+## Overview
 This is a high level refresher and is **not** exhaustive. macOS is no different from other operating systems in that it has a user space / kernel space boundary enforced by security controls. Fundamentally macOS boils down to the XNU hybrid kernel consisting of BSD and Mach components. 
 
 ### XNU (X is Not Unix) the kernel
