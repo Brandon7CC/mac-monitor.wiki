@@ -1,4 +1,4 @@
-### (Legacy) DTrace
+## (Legacy) DTrace
 [DTrace](https://github.com/apple-oss-distributions/dtrace) *was* an easy way for developers to get process monitoring capabilities on macOS. However, since the introduction of System Integrity Protection (SIP) in 2015 this method has since been closed off. **SIP** (rootless) is a powerful security control on macOS whose role encompass:
 * Disallowing unauthorized modification of system directories and files even from the root user
 * Disallowing code injection and runtime attachment: debugging / ("meaningful" DTrace)
@@ -7,7 +7,7 @@
 Previously solutions like [BlockBlock utilized programatic DTrace probes](https://objective-see.org/blog.html#:~:text=BlockBlock%20used%20programmatic%20dtrace%20probes) on the fork / exec system calls + `posix_spawn()` to gain process level resolution.
 
 
-### (Legacy) Kernel Authorization KPI
+## (Legacy) Kernel Authorization KPI
 The deprecated Kauth KPI (introduced with Mac OS X 10.4 Tiger) was historically used for EDR products: monitoring and responding to activity on the endpoint. Here we'll quickly review KAuth fundamentals which are core to modern Endpoint Security (albeit up a level of abstraction). Kauth defines several classes of telemetry known as ["activity scopes"](https://developer.apple.com/library/archive/technotes/tn2127/_index.html#//apple_ref/doc/uid/DTS10003591-CH1-SUBSECTION11:~:text=Back%20to%20Top-,Built%2DIn%20Scopes,-This%20section%20lists) (`kauth.h`) and each scope holds a group / table of listeners (effectively callbacks) which then enable the developer to authorize activity. For, example the `VNODE` scope is one of the most critical as it notifies us of process image executions: `KAUTH_VNODE_EXECUTE`. 
 
 | KAuth Scope | ID | Description |
@@ -109,14 +109,14 @@ Security products using this model follow this general setup process:
 
 
 
-#### Discussion
+### Discussion
 
 Since the introduction of the successor the Endpoint Security APIs, System Extensions (under the Catalina model) and iBoot's Full Security level by default these are largely *legacy* technologies. This can further be seen directly in the XNU source code where the authors define the `#define __kpi_deprecated(_msg)` macro (a preprocessor directive) used to emit a warning at compile time and uses this verbiage: `__kpi_deprecated("Use EndpointSecurity instead")`.
 
 For a deeper look of this topic we'll point the reader to Scott Knight's excellent analysis from 2018 on Kauth from the perspective of understanding / reversing McAfee's endpoint security offering: [Virus scanning on macOS](https://knight.sc/reverse%20engineering/2018/10/19/virus-scanning-on-macos.html). Additionally, Patrick Wardle's ["Monitoring Process Creation via the Kernel"](https://objective-see.org/blog.html#:~:text=Monitoring%20Process%20Creation%20via%20the%20Kernel%20(Part%20I)) blog series is a treasure trove. Lastly, for more complete sample code implementing the KAuth KPI Apple's ["KauthORama"](https://developer.apple.com/library/archive/samplecode/KauthORama/Introduction/Intro.html#//apple_ref/doc/uid/DTS10003633) released in 2014 "enables" you to register a listener for any scope. Reading the sample code should give you a good understanding of experience developing security agents for macOS pre-Catalina. 
 
 
-### Endpoint Security System Extensions
+## Endpoint Security System Extensions
 In the past, Apple allowed third party code to run in kernel space as we discussed above. These took the form of KEXTs (Kernel Extensions). From the perspective of platform security this super power is not ideal and is overly permissive. Additionally, there's no guarantee that the developers of a given KEXT held their code to the same standard as Apple when developing XNU. These principle issues manifest themselves in the form of adverse system states such as those relating to: performance, security, and integrity. 
 
 Apple's CoreOS team [introduced us to System Extensions](https://developer.apple.com/videos/play/wwdc2019/702/) back in 2019 with the release of Catalina. System Extensions rely on IOKit drivers (KEXTs) written by Apple to proxy their privileged requests through. It's then the IOKit driver which handles the privileged operations -- not the third party code. This small distinction enables a more performant, stable, and secure Mac. Some key reasons for this are:
