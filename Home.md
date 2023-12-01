@@ -12,7 +12,7 @@ Starting with [Endpoint Security](https://developer.apple.com/documentation/endp
     * **Package download**: https://github.com/redcanaryco/mac-monitor/releases/
   * Overview of **[events collected](https://github.com/redcanaryco/mac-monitor/tree/main/Telemetry%20reports) and their properties**.
 * **AtomicESClient**: Example code showing the basics of Endpoint Security development in Swift.
-* [**Mac Data Sources**](https://github.com/redcanaryco/mac-monitor/wiki/Common-Data-Sources): In-depth research on how macOS has/does implement security logging and authorization. This content will be more technical than our official Red Canary blogs we'd typically release on this topic.
+* **Mac Data Sources**: In-depth research on how macOS has/does implement security logging and authorization. This content will be more technical than our official Red Canary blogs we'd typically release on this topic.
   * [Common data sources](https://github.com/redcanaryco/mac-monitor/wiki/Common-Data-Sources)
   * [macOS system architecture](https://github.com/redcanaryco/mac-monitor/wiki/macOS-System-Architecture)
   * [User / kernel space communication](https://github.com/redcanaryco/mac-monitor/wiki/macOS-System-Architecture#user-space--kernel-space-communication)
