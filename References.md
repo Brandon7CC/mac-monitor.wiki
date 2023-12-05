@@ -1,0 +1,22 @@
+## References
+| This is a living document of references for this wiki.
+* **CrowdStrike**: [Finding Waldo: Leveraging the Apple Unified Log for Incident Response](https://www.crowdstrike.com/blog/how-to-leverage-apple-unified-log-for-incident-response/)
+* **Amnesty International**: [Forensic Methodology Report: How to catch NSO Group’s Pegasus](https://www.amnesty.org/en/latest/research/2021/07/forensic-methodology-report-how-to-catch-nso-groups-pegasus/)
+* **Red Canary**: [Gatekeeping in macOS: Keeping adversaries off our Apples](https://redcanary.com/blog/gatekeeper/)
+* **Kandji**: [Mac Logging and the log Command: A Guide for Apple Admins](https://blog.kandji.io/mac-logging-and-the-log-command-a-guide-for-apple-admins)
+* **Belkasoft**: [KnowledgeC Database Forensics: A Comprehensive Guide](https://belkasoft.com/knowledgec-database-forensics-with-belkasoft)
+* **Apple Developer**: [Kernel Architecture Overview](https://developer.apple.com/library/archive/documentation/Darwin/Conceptual/KernelProgramming/Architecture/Architecture.html#//apple_ref/doc/uid/TP30000905-CH1g-CACDAEDC)
+* **Apple Support**: [System Integrity Protection](https://support.apple.com/guide/security/system-integrity-protection-secb7ea06b49/1/web/1)
+* **Gorkem Karadeniz**: [Defeating RunAsPPL: Utilizing Vulnerable Drivers to Read Lsass with Mimikatz](https://gorkemkaradeniz.medium.comdefeating-runasppl-utilizing-vulnerable-drivers-to-read-lsass-with-mimikatz-28f4b50b1de5)
+* **Apple Support**: [System security overview](https://support.apple.com/guide/security/system-security-overview-sec114e4db04/web)
+* **Apple Support**: [Contents of a LocalPolicy file for a Mac with Apple silicon](https://support.apple.com/guide/security/contents-a-localpolicy-file-mac-apple-silicon-secc745a0845/web)
+* **The Eclectic Light Company**: [Booting macOS on Apple silicon: LocalPolicy](https://eclecticlight.co/2022/11/21/booting-macos-on-apple-silicon-localpolicy/)
+* **Apple Developer**: [Boot process for a Mac with Apple silicon](https://support.apple.com/guide/security/boot-process-secac71d5623/web)
+* **Apple Developer**: [Boot process for an Intel-based Mac](https://support.apple.com/guide/security/boot-process-sec5d0fab7c6/web)
+* **Apple Developer**: [Installing a Custom Kernel Extension](https://developer.apple.com/documentation/apple-silicon/installing-a-custom-kernel-extension)
+* **Apple Technical Note**: [Kernel Authorization](https://developer.apple.com/library/archive/technotes/tn2127/_index.html)
+* **Apple OSS GitHub**: [XNU](https://github.com/apple-oss-distributions/xnu)
+* **Scott Knight**: [Virus scanning on macOS](https://knight.sc/reverse%20engineering/2018/10/19/virus-scanning-on-macos.html)
+* **Objective-See Foundation**: [Monitoring Process Creation via the Kernel (Part I)](https://objective-see.org/blog.html#:~:text=Monitoring%20Process%20Creation%20via%20the%20Kernel%20(Part%20I))
+* **CISA**: [The Urgent Need for Memory Safety in Software Products](https://www.cisa.gov/news-events/news/urgent-need-memory-safety-software-products)
+* **Anderson, T., & Dahlin, M. (2014). Operating systems: principles and practice (2nd ed.)**
