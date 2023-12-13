@@ -21,3 +21,5 @@
 * **Anderson, T., & Dahlin, M. (2014). Operating systems: principles and practice (2nd ed.)**
 * **Jonathan Levin**: [OS X/iOS Entitlement Database](https://newosxbook.com/ent.jl?osVer=MacOS18&exec=/usr/libexec/endpointsecurityd)
 * **Scott Knight**: [System Extension internals](https://knight.sc/reverse%20engineering/2019/08/24/system-extension-internals.html)
+* **Jiska Classen**: [iOS Reverse Engineering :: Part I :: Dynamic Reversing and iOS Basics](https://www.youtube.com/watch?v=h070-YZKOKE)
+* **Brandon Dalton**: [How does Gatekeeper know if an executable is Notarized?](https://swiftly-detecting.notion.site/How-does-Gatekeeper-know-if-an-executable-is-Notarized-5f9f45434b404d03838e61a121a5f054)
