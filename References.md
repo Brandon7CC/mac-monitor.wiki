@@ -19,3 +19,5 @@
 * **Objective-See Foundation**: [Monitoring Process Creation via the Kernel (Part I)](https://objective-see.org/blog.html#:~:text=Monitoring%20Process%20Creation%20via%20the%20Kernel%20(Part%20I))
 * **CISA**: [The Urgent Need for Memory Safety in Software Products](https://www.cisa.gov/news-events/news/urgent-need-memory-safety-software-products)
 * **Anderson, T., & Dahlin, M. (2014). Operating systems: principles and practice (2nd ed.)**
+* **Jonathan Levin**: [OS X/iOS Entitlement Database](https://newosxbook.com/ent.jl?osVer=MacOS18&exec=/usr/libexec/endpointsecurityd)
+* **Scott Knight**: [System Extension internals](https://knight.sc/reverse%20engineering/2019/08/24/system-extension-internals.html)
