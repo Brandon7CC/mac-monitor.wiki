@@ -11,7 +11,7 @@ Starting with [Endpoint Security](https://developer.apple.com/documentation/endp
     * **Homebrew**: `brew install --cask mac-monitor`
     * **Package download**: https://github.com/Brandon7CC/mac-monitor/releases/
   * **Source code**: https://github.com/Brandon7CC/mac-monitor/tree/main/ProjectSutro
-  * **Community development guidance**: 
+  * **Community development guidance**: [Community Development](Community-Development.md)
 * **AtomicESClient**: Example code showing the basics of Endpoint Security development in Swift.
 * **Mac Data Sources**: In-depth research on how macOS has/does implement security logging and authorization. This content will be more technical than our official Red Canary blogs we'd typically release on this topic.
   * [Common data sources](https://github.com/Brandon7CC/mac-monitor/wiki/2.-Common-Data-Sources)
