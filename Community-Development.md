@@ -1,5 +1,3 @@
-# Community development
-
 * The following guide can be used to develop Mac Monitor without my (Swiftly Detecting) signing certificates. 
 * The `Community` build configuration adhoc signs everything. This means the resulting app can only runs in a VM with SIP disabled and AMFI relaxed. Therefore, **never distribute a community build**.
 
