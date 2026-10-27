@@ -1,5 +1,5 @@
 * The following guide can be used to develop Mac Monitor without my (Swiftly Detecting) signing certificates. 
-* The `Community` build configuration adhoc signs everything. This means the resulting app can only runs in a VM with SIP disabled and AMFI relaxed. Therefore, **never distribute a community build**.
+* The `Community` build configuration adhoc signs everything. This means the resulting app can only run in a VM with SIP disabled and AMFI relaxed. Therefore, **never distribute a community build**.
 
 ## Requirements
 
@@ -20,7 +20,7 @@
 ProjectSutro/Scripts/community-build.sh
 ```
 
-This builds the `Community` configuration, adhoc signs the app, the extension, and both embedded framework copies (with entitlements), and zips the produced zip archive: `ProjectSutro/build/MacMonitor-community.zip`.
+This builds the `Community` configuration, adhoc signs the app, the extension, the `macmonitor` command line tool, and both embedded framework copies (with entitlements), and zips the app to `ProjectSutro/build/MacMonitor-community.zip`.
 
 * In Xcode, use the shared scheme **ProjectSutro (Community)**. ⌘R works on your host for *basic* UI work (note the System Extension **will not** activate there). 
 * For full development testing with the System Extension use the above `community-build.sh` script.
@@ -39,4 +39,15 @@ sudo systemextensionsctl uninstall 4HMJQ7V3SX com.swiftlydetecting.agent.securit
 sudo ditto -x -k MacMonitor-community.zip /Applications/
 ```
 
-3. Open the app and click Allow for the extension in System Settings.
+3. Give the app to root. The zip records your user as the owner of every file, and the `macmonitor` tool inside it runs as root:
+
+```bash
+sudo chown -R root:wheel "/Applications/Mac Monitor.app"
+```
+
+4. Open the app and click Allow for the extension in System Settings.
+5. Optionally, stream from the VM's terminal. You can also link the tool with Settings ▸ Command Line ▸ Install… and run `sudo macmonitor stream`:
+
+```bash
+sudo "/Applications/Mac Monitor.app/Contents/MacOS/macmonitor" stream
+```

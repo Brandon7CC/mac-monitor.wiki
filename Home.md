@@ -3,7 +3,7 @@ Mac Monitor is an advanced, stand-alone system monitoring tool tailor-made for m
 * [Introducing: Red Canary Mac Monitor](https://redcanary.com/blog/mac-monitor/)
 * [Finding and reporting a Gatekeeper bypass exploit with help from Mac Monitor](https://redcanary.com/blog/gatekeeper-bypass-vulnerabilities/)
 
-Starting with [Endpoint Security](https://developer.apple.com/documentation/endpointsecurity), it collects and enriches [system events](https://developer.apple.com/documentation/endpointsecurity/event_types), displaying them graphically, with an expansive feature set designed to surface only the events that are relevant to you. The [artifacts collected include](https://github.com/redcanaryco/mac-monitor/tree/main/Telemetry%20reports), but are not limited to process, interprocess, and file events in addition to rich metadata, allowing users to contextualize events and tell a story with ease. With an intuitive interface and a rich set of analysis features, Red Canary Mac Monitor was designed for a wide range of skill levels and backgrounds to profile system activity that might otherwise go unnoticed (e.g. memory, exit/error codes, logins, XPC, etc).
+Starting with [Endpoint Security](https://developer.apple.com/documentation/endpointsecurity), it collects and enriches [system events](https://developer.apple.com/documentation/endpointsecurity/event_types), displaying them graphically, with an expansive feature set designed to surface only the events that are relevant to you. The [artifacts collected include](https://github.com/Brandon7CC/mac-monitor/tree/main/Schema), but are not limited to process, interprocess, and file events in addition to rich metadata, allowing users to contextualize events and tell a story with ease. With an intuitive interface and a rich set of analysis features, Mac Monitor was designed for a wide range of skill levels and backgrounds to profile system activity that might otherwise go unnoticed (e.g. memory, exit/error codes, logins, XPC, etc).
 
 ## What you'll find here
 * **Mac Monitor**: Our stand-alone system monitoring app for macOS. Similar to [Process Monitor](https://learn.microsoft.com/en-us/sysinternals/downloads/procmon) from Microsoft for Windows.
@@ -11,8 +11,10 @@ Starting with [Endpoint Security](https://developer.apple.com/documentation/endp
     * **Homebrew**: `brew install --cask mac-monitor`
     * **Package download**: https://github.com/Brandon7CC/mac-monitor/releases/
   * **Source code**: https://github.com/Brandon7CC/mac-monitor/tree/main/ProjectSutro
+  * **Command line** (`3.0.0+`): `macmonitor` streams events to a terminal or a pipe and checks traces. See the [README](https://github.com/Brandon7CC/mac-monitor#command-line).
+  * **Telemetry schema** (`3.0.0+`): every exported record follows a [JSON Schema](https://github.com/Brandon7CC/mac-monitor/tree/main/Schema).
   * **Community development guidance**: [Community Development](Community-Development)
-* **AtomicESClient**: Example code showing the basics of Endpoint Security development in Swift.
+* **[AtomicESClient](https://github.com/Brandon7CC/mac-monitor/tree/main/AtomicESClient)**: Example code showing the basics of Endpoint Security development in Swift.
 * **Mac Data Sources**: In-depth research on how macOS has/does implement security logging and authorization. This content will be more technical than our official Red Canary blogs we'd typically release on this topic.
   * [Common data sources](https://github.com/Brandon7CC/mac-monitor/wiki/2.-Common-Data-Sources)
   * [macOS system architecture](https://github.com/Brandon7CC/mac-monitor/wiki/3.-macOS-System-Architecture)
