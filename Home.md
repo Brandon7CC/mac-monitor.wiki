@@ -13,6 +13,9 @@ Starting with [Endpoint Security](https://developer.apple.com/documentation/endp
   * **Source code**: https://github.com/Brandon7CC/mac-monitor/tree/main/ProjectSutro
   * **Command line** (`3.0.0+`): `macmonitor` streams events to a terminal or a pipe and checks traces. See the [README](https://github.com/Brandon7CC/mac-monitor#command-line).
   * **Telemetry schema** (`3.0.0+`): every exported record follows a [JSON Schema](https://github.com/Brandon7CC/mac-monitor/tree/main/Schema).
+  * **Predicate search** (`3.0.0+`): filter events by any key in their record. See [Predicate Search](Predicate-Search).
+  * **Indicators** (`3.0.0+`): predicates that point out the events worth a look. See [Indicators](Indicators).
+  * **Launched-by parent** (`3.0.0+`): the process that really caused another to run, not just launchd. See [Launched-By Parent](Launched-By-Parent).
   * **Community development guidance**: [Community Development](Community-Development)
 * **[AtomicESClient](https://github.com/Brandon7CC/mac-monitor/tree/main/AtomicESClient)**: Example code showing the basics of Endpoint Security development in Swift.
 * **Mac Data Sources**: In-depth research on how macOS has/does implement security logging and authorization. This content will be more technical than our official Red Canary blogs we'd typically release on this topic.
