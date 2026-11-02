@@ -23,8 +23,8 @@ The rest cover background items, XProtect, AppleScript, keychains, logins, scrip
 
 ## Your own
 
-* **Settings ▸ Indicators** lists them. You can edit any indicator, turn it off, or use Restore Defaults… to bring Mac Monitor's own back.
-* **Add Indicator…**: write the predicate as you would in the predicate editor. A preview shows what it matches among the events on screen.
-  * **Choose Representative Event…** starts the predicate from a recorded event's key facts, one clause per line, for you to trim.
+* **Settings ▸ Indicators** lists them. You can edit any indicator, turn it off, or use Restore Defaults... to bring Mac Monitor's own back.
+* **Add Indicator...**: write the predicate as you would in the predicate editor. A preview shows what it matches among the events on screen.
+  * **Choose Representative Event...** starts the predicate from a recorded event's key facts, one clause per line, for you to trim.
 * An indicator compares one event at a time, so it can't use a `SUBQUERY`.
 * The bold and colored text and signing seals the tables have always drawn are built in. They aren't listed in Settings.

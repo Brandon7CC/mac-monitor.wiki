@@ -5,7 +5,7 @@
 
 * **Predicate Editor** (View ▸ Predicate Editor, ⌥⌘F): sits beside the event tables or pops out into its own window. It colors syntax, completes key paths as you type, and flags keys the schema doesn't name. Apply (⌘↩) filters the tables. Predicates you save are kept under Saved, and the ones you apply under Recent.
 * **Search field** (⌘F): filters by each event's context as you type. With a predicate applied, it narrows that predicate's matches.
-* **Command line**: `sudo macmonitor stream --predicate '…'` uses the same engine. Repeating `--predicate` ANDs them together.
+* **Command line**: `sudo macmonitor stream --predicate '...'` uses the same engine. Repeating `--predicate` ANDs them together.
 * **Telemetry Schema window**: lists every key a record has.
 
 ## Examples
