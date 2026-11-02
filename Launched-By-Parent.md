@@ -2,10 +2,6 @@
 
 ## Algorithm
 
-### At a glance
-
-![How Mac Monitor resolves an exec's launched-by parent](images/launched-by-parent-algorithm.png)
-
 ### A. Ask the exec message
 
 The exec message already provides us what we need. Return on the first true evaluation.
@@ -57,3 +53,7 @@ The answer goes into the event as `launched_by_parent`, with `resolved_by` sayin
 * **Event Facts ▸ Parent**, with the parent process details, and beside an exec's pid.
 * **View ▸ Process tree**: follow Unix parents (`⌥⌘U`) or launched-by parents (`⌥⌘L`). Settings ▸ General makes the same choice.
 * **Any other event**: find the exec or fork whose target or child has that event's `process.audit_token`, and read its `launched_by_parent`.
+
+## At a glance
+
+![How Mac Monitor resolves an exec's launched-by parent](images/launched-by-parent-algorithm.png)
