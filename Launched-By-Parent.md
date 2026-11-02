@@ -4,51 +4,7 @@
 
 ### At a glance
 
-```mermaid
-flowchart TD
-    start(["exec or fork event"]) --> c1
-
-    subgraph A ["A. Ask the exec message: the first true check wins"]
-        c1["1. A real parent?<br/>parent pid > 1"] -- yes --> o1["unix_parent<br/>parent_audit_token or ppid"]
-        c1 -- no --> c2["2. An adopted orphan?<br/>parent pid == 1 AND original_ppid > 1<br/>AND original_ppid != own pid"]
-        c2 -- yes --> o2["unix_parent<br/>original_ppid"]
-        c2 -- no --> c3["3. A responsible process?<br/>responsible pid > 1<br/>AND responsible pid != own pid"]
-        c3 -- yes --> o3["responsible_process<br/>responsible_audit_token"]
-        c3 -- no --> c4["4. A launchd job?<br/>parent pid == 1 AND instigator == xpcproxy<br/>AND XPC_SERVICE_NAME is set"]
-        c4 -- yes --> o4["launchd_job<br/>launchd + the job label"]
-        c4 -- no --> o5["unix_parent<br/>launchd"]
-    end
-
-    o3 --> gate
-    o4 --> gate
-
-    subgraph B ["B. Ask Launch Services, for apps"]
-        gate{"Job label starts<br/>with 'application'?"}
-        gate -- yes --> hold["Hold the exec and read LSParentASN<br/>with _LSCopyApplicationInformation"]
-        hold -- launcher named --> ls1["launch_services<br/>the launcher"]
-        hold -- no launcher --> ls2["launch_services, no process<br/>(replaces launchd_job only)"]
-        hold -- nothing in 0.5 s --> keep["Phase A answer stays"]
-    end
-
-    subgraph C ["C. Stamp it"]
-        stamp["launched_by_parent + resolved_by"]
-    end
-
-    o1 --> stamp
-    o2 --> stamp
-    o5 --> stamp
-    gate -- no --> stamp
-    ls1 --> stamp
-    ls2 --> stamp
-    keep --> stamp
-
-    classDef final fill:#e7f1fb,stroke:#2f6fde,stroke-width:1.5px,color:#111
-    classDef maybe fill:#e7f1fb,stroke:#2f6fde,stroke-width:1.5px,stroke-dasharray:5 4,color:#111
-    class o1,o2,o5,ls1,ls2,keep final
-    class o3,o4 maybe
-```
-
-Solid answers are final. Dashed answers are final unless phase B replaces them.
+![How Mac Monitor resolves an exec's launched-by parent](images/launched-by-parent-algorithm.png)
 
 ### A. Ask the exec message
 
