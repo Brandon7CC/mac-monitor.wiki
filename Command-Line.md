@@ -15,7 +15,7 @@
 | `events` | Lists the events it can stream. `*` marks the defaults. | No |
 | `schema` | Prints the telemetry schema, as Mac Monitor ships it. | No |
 | `validate [--eslogger] TRACE` | Checks a trace against the schema. | No |
-| `completion zsh\|bash`, `version`, `help <command>` |  | No |
+| `completion zsh\|bash`, `version`, `help <command>` | `completion` shows the line that turns on Tab completion, or the script when piped. `version` shows the tool's version, and `help` a command's options. | No |
 
 ## Streaming
 
