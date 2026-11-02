@@ -10,15 +10,14 @@
 
 ## Mac Monitor's own
 
-We ship 14. A few of them:
+We ship 13. A few of them:
 
 | Indicator | Predicate (abridged) |
 |---|---|
 | Quarantine removed | `DELETEEXTATTR` and `event.deleteextattr.extattr ENDSWITH "apple.quarantine"` |
 | Reflective loading | `CREATE`/`WRITE`/`MMAP` and `target_path CONTAINS "/NSCreateObjectFileImageFromMemory-"` ([T1620](https://attack.mitre.org/techniques/T1620/)) |
-| New executable | `EXEC` and `event.exec.executable_age_ms < 300000`: the binary was created less than five minutes before it ran |
+| New executable | `EXEC` and `event.exec.executable_age_ms < 1000`: the binary was created less than a second before it ran |
 | Adhoc or unsigned | `EXEC` and `event.exec.target.codesigning_type IN {"ADHOC", "UNSIGNED"}` |
-| Non-Apple as root | `EXEC` and `event.exec.target.euid == 0` and not `PLATFORM` |
 
 The rest cover background items, XProtect, AppleScript, keychains, logins, scripts, `osascript`, and download tools. You'll find them all in Settings ▸ Indicators.
 
