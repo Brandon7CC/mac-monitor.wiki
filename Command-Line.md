@@ -4,7 +4,7 @@
 ## Install
 
 - **Settings ▸ Command Line** links the tool to `/usr/local/bin/macmonitor` after an administrator approves.
-- **Tab completion** is optional. Add `eval "$(macmonitor completion zsh)"` to `~/.zshrc` after `compinit`, or `eval "$(macmonitor completion bash)"` to `~/.bash_profile`. It completes commands, options and this Mac's event names.
+- **Tab completion** is optional. Run `macmonitor completion zsh` (or `bash`) for the one line to add to your shell's startup file. It completes commands, options and this Mac's event names.
 
 ## Commands
 
