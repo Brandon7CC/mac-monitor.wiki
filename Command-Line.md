@@ -8,7 +8,7 @@
 
 ## Commands
 
-| Command | What it does | Needs `sudo` |
+| Command | Description | Needs `sudo` |
 | --- | --- | --- |
 | `stream [EVENT...]` | Streams events until Ctrl-C, `--for` or `--count`. With no `EVENT`, the events Mac Monitor records by default. | Yes |
 | `mute list\|add\|remove\|import\|export\|reset` | Shows or changes the saved mute set Mac Monitor and every stream share. `import` and `reset` ask first unless you pass `--yes`. | Yes |
