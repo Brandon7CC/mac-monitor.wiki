@@ -46,7 +46,7 @@ sudo chown -R root:wheel "/Applications/Mac Monitor.app"
 ```
 
 4. Open the app and click Allow for the extension in System Settings.
-5. Optionally, stream from the VM's terminal. You can also link the tool with Settings ▸ Command Line ▸ Install... and run `sudo macmonitor stream`:
+5. Optionally, stream from the VM's terminal. You can also link the tool with Settings > Command Line > Install... and run `sudo macmonitor stream`:
 
 ```bash
 sudo "/Applications/Mac Monitor.app/Contents/MacOS/macmonitor" stream

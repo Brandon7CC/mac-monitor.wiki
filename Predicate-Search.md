@@ -1,9 +1,9 @@
-* (`3.0.0+`) Filtering on event type and process path only goes so far. Eventually the question we want answered is about one field of the record. For example, "which `osascript` execs asked for a password?". Predicate search lets you ask that question directly.
+* Filtering on event type and process path only goes so far. Eventually the question we want answered is about one field of the record. For example, "which `osascript` execs asked for a password?". Predicate search lets you ask that question directly.
 * A predicate is an [`NSPredicate`](https://developer.apple.com/documentation/foundation/nspredicate) evaluated on each event's record. That's the same JSON Export Telemetry writes, so every key in the [telemetry schema](https://github.com/Brandon7CC/mac-monitor/tree/main/Schema) can be used.
 
 ## Where to write one
 
-* **Predicate Editor** (View ▸ Predicate Editor, ⌥⌘F): sits beside the event tables or pops out into its own window. It colors syntax, completes key paths as you type, and flags keys the schema doesn't name. Apply (⌘↩) filters the tables. Predicates you save are kept under Saved, and the ones you apply under Recent.
+* **Predicate Editor** (View > Predicate Editor, ⌥⌘F): sits beside the event tables or pops out into its own window. It colors syntax, completes key paths as you type, and flags keys the schema doesn't name. Apply (⌘↩) filters the tables. Predicates you save are kept under Saved, and the ones you apply under Recent.
 * **Search field** (⌘F): filters by each event's context as you type. With a predicate applied, it narrows that predicate's matches.
 * **Command line**: `sudo macmonitor stream --predicate '...'` uses the same engine. Repeating `--predicate` ANDs them together.
 * **Telemetry Schema window**: lists every key a record has.
@@ -21,6 +21,7 @@ event.exec.target.is_adhoc_signed AND event.exec.target.euid == 0
 ```
 
 * A boolean key path can stand on its own, as `is_adhoc_signed` does above. It reads as `== YES`.
+* `event.exec != nil` names an event's type by its payload, as `es_event_type == "ES_EVENT_TYPE_NOTIFY_EXEC"` does.
 
 ## Related events (search only)
 
@@ -47,3 +48,4 @@ target_path ENDSWITH "/mDNSResponder" AND process.is_adhoc_signed
 
 * `macmonitor` runs as root, so predicates are data-only. `FUNCTION`, `CAST`, and any key the schema doesn't name are refused when the predicate is parsed. `NSPredicate`'s own arithmetic, string, and aggregate functions are allowed.
 * `MATCHES` gives up on a value after 0.5 seconds, so a regular expression that backtracks without end can't stall a stream or a search.
+* An indicator's predicate runs in the Security Extension, which takes less. See [Indicators](Indicators).

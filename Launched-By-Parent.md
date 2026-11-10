@@ -1,5 +1,3 @@
-(`3.0.0+`) On macOS, launchd (pid 1) starts most processes, whoever asked for them, so the Unix parent rarely says what caused one to run. Every exec and fork also names a **launched-by parent**: `event.exec.launched_by_parent` and `event.fork.launched_by_parent`, beside eslogger's own fields.
-
 ## Algorithm
 
 ### A. Ask the exec message
@@ -50,8 +48,8 @@ The answer goes into the event as `launched_by_parent`, with `resolved_by` sayin
 
 ## Where it shows
 
-* **Event Facts ▸ Parent**, with the parent process details, and beside an exec's pid.
-* **View ▸ Process tree**: follow Unix parents (`⌥⌘U`) or launched-by parents (`⌥⌘L`). Settings ▸ General makes the same choice.
+* **Event Facts > Parent**, with the parent process details, and beside an exec's pid.
+* **View > Process tree**: follow Unix parents (`⌥⌘U`) or launched-by parents (`⌥⌘L`). Settings > General makes the same choice. Launched-by parents are the default.
 * **Any other event**: find the exec or fork whose target or child has that event's `process.audit_token`, and read its `launched_by_parent`.
 
 ## At a glance
