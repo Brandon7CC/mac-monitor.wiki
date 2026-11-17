@@ -11,6 +11,7 @@ Starting with [Endpoint Security](https://developer.apple.com/documentation/endp
     * **Homebrew**: `brew install --cask mac-monitor`
     * **Package download**: https://github.com/Brandon7CC/mac-monitor/releases/
   * **Source code**: https://github.com/Brandon7CC/mac-monitor/tree/main/ProjectSutro
+  * **Managed Macs**: a configuration profile allows the Security Extension and Full Disk Access through MDM. See [Managed Deployment](Managed-Deployment).
   * **Command line**: `macmonitor` streams events to a terminal or a pipe and checks traces. See [Command Line](Command-Line).
   * **Telemetry schema**: every exported record follows a [JSON Schema](https://github.com/Brandon7CC/mac-monitor/tree/main/Schema).
   * **Predicate search**: filter events by any key in their record. See [Predicate Search](Predicate-Search).
