@@ -1,10 +1,8 @@
 ## Overview
 
-Mac Monitor asks for two approvals the first time it opens: its Security Extension, and Full Disk Access for that extension. On a Mac enrolled in a device management service (MDM), one configuration profile grants both, so nobody is prompted.
+Mac Monitor's Endpoint Security extension needs Full Disk Access because the ES API refuses to start a client without it. One MDM-delivered profile approves the extension and grants Full Disk Access, so users need no setup. Installed by hand, it does neither.
 
 The profile is in the repository: [`Profiles/Mac-Monitor.mobileconfig`](https://github.com/Brandon7CC/mac-monitor/blob/main/Profiles/Mac-Monitor.mobileconfig).
-
-**Important:** macOS honors these two settings only when the profile comes from an MDM the Mac is enrolled in. Opening the profile by hand does not grant them, so an unmanaged Mac still gets the prompts.
 
 ## What the profile holds
 

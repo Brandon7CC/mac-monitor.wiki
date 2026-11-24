@@ -1,4 +1,4 @@
-- `macmonitor` streams Endpoint Security events from Mac Monitor's Security Extension to a terminal or a pipe, manages the saved mute set and the indicators, and checks traces against the [telemetry schema](https://github.com/Brandon7CC/mac-monitor/tree/main/Schema).
+- `macmonitor` streams Endpoint Security events from Mac Monitor's Security Extension to a terminal or a pipe, manages the saved mute set, the indicators and their signed packs, and checks traces against the [telemetry schema](https://github.com/Brandon7CC/mac-monitor/tree/main/Schema).
 - You can run at most 3 streams at once.
 
 ## Install
@@ -12,8 +12,12 @@
 | --- | --- | --- |
 | `stream [EVENT...]` | Streams events until Ctrl-C, `--for` or `--count`. With no `EVENT`, the events Mac Monitor records by default. | Yes |
 | `mute list\|add\|remove\|import\|export\|reset\|update` | Shows or changes the saved mute set Mac Monitor and every stream share. `import`, `reset` and `update` ask first unless you pass `--yes`. | Yes |
-| `indicators list\|show\|add\|edit\|import\|remove\|enable\|disable\|export` | Shows or changes the [indicators](Indicators) the Security Extension runs on every event. | Yes |
-| `status [--json]` | Shows what's installed, whether the Security Extension is ready, and who is capturing. | No |
+| `indicators list\|show\|add\|edit\|import\|remove\|enable\|disable\|export` | Shows or changes the indicators the Security Extension runs on every event. | Yes |
+| `indicators pack status\|install` | Shows which indicator pack Mac Monitor's own indicators are, or installs a later signed pack's file. `install` asks first unless you pass `--yes`. | Yes |
+| `indicators pack verify FILE` | Checks a signed pack as the Security Extension would, and says who signed it and what it holds. | No |
+| `indicators test PACK --plan PLAN` | Replays a pack's recorded events through the Security Extension's own matching. | No |
+| `status [--json]` | Shows what's installed, which indicator pack, whether the Security Extension is ready, and who is capturing. | No |
+| `update check [--json]` | Says whether a newer Mac Monitor is out. It installs nothing. | No |
 | `events` | Lists the events it can stream. `*` marks the defaults. | No |
 | `schema` | Prints the telemetry schema, as Mac Monitor ships it. | No |
 | `validate [--eslogger] TRACE` | Checks a trace against the schema. | No |
@@ -26,8 +30,15 @@ Settings > Command Line > Without sudo lets any user stream, and separately chan
 - **Output:** text on a terminal, JSONL when piped (`--format text|jsonl|pretty`).
 - **Events:** short names (`exec`), full names (`ES_EVENT_TYPE_NOTIFY_EXEC`), or `all`.
 - **Filters:** `--pid`, `--process`, `--signing-id`, `--target`, `--grep`, `--predicate` and `--indicator`. Repeating a filter matches any of its values. Repeating `--predicate` requires all of them. See [Predicate Search](https://github.com/Brandon7CC/mac-monitor/wiki/Predicate-Search).
-- **Closes:** only closes of modified files, unless you pass `--every close`.
+- **Closes:** only closes of modified files, unless you pass `--every close`. As it starts, a stream names any indicator that leaves nothing to match.
 - **Mutes:** the saved mute set applies unless you pass `--no-mutes`. `--include-self` shows the events of the stream's own pipeline, such as `jq`'s.
+
+## Indicator packs
+
+- Mac Monitor's own indicators are a signed pack. `sudo macmonitor indicators pack status` says which one this Mac has.
+- `sudo macmonitor indicators pack install FILE` installs a later pack's file, once the Security Extension has verified that Swiftly Detecting signed it. It says what would change and asks first. An indicator you edited or deleted stays as it is.
+- `macmonitor indicators pack verify FILE` runs the same check and installs nothing.
+- For now, new packs ship with Mac Monitor updates.
 
 ## Examples
 
@@ -42,9 +53,11 @@ sudo macmonitor stream exec --target '/osascript$' \
 
 sudo macmonitor mute add /usr/libexec/diagnosticd --event open
 sudo macmonitor indicators list                        # this Mac's indicators, with each one's severity
-sudo macmonitor stream --indicator 'Plist modified'    # only the events that matched it
+sudo macmonitor stream --indicator 'Property list modified'    # only the events that matched it
+sudo macmonitor indicators pack status                 # which indicator pack this Mac has
 macmonitor validate trace.jsonl
 macmonitor status                                      # versions, and whether the Security Extension is ready
+macmonitor update check                                # whether a newer Mac Monitor is out
 ```
 
 ## Exit statuses
@@ -60,6 +73,6 @@ macmonitor status                                      # versions, and whether t
 | `66` | A file to import or validate that can't be read. |
 | `69` | The Security Extension isn't running, is out of date, refused it, or lacks Full Disk Access. |
 | `74` | Standard output or the saved mute set can't be written. |
-| `75` | Too many streams at once. Try again later. |
+| `75` | Too many streams at once, or GitHub couldn't be reached for `update check`. Try again later. |
 | `77` | Not root. Run it with `sudo`. |
 | `130` | Stopped with Ctrl-C. |
