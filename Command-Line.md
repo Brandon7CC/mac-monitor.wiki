@@ -47,7 +47,7 @@ sudo macmonitor stream                                 # Mac Monitor's default e
 sudo macmonitor stream exec fork exit --for 30s        # these three, for 30 seconds
 sudo macmonitor stream all | jq -c .                   # every event, as JSONL
 
-# an osascript script asking for a password, as macOS stealers do
+# an osascript script asking for a password
 sudo macmonitor stream exec --target '/osascript$' \
     --predicate 'event.exec.script_content CONTAINS[c] "display dialog" AND event.exec.script_content CONTAINS[c] "password"'
 
