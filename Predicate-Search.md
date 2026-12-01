@@ -13,7 +13,8 @@
 ```
 es_event_type == "ES_EVENT_TYPE_NOTIFY_EXEC" AND event.exec.target.executable.name == "osascript"
 
-event.exec.script_content CONTAINS[c] "display dialog" AND event.exec.script_content CONTAINS[c] "password"
+(event.exec.script_content CONTAINS[c] "display dialog" AND event.exec.script_content CONTAINS[c] "password")
+    OR (event.exec.command_line CONTAINS[c] "display dialog" AND event.exec.command_line CONTAINS[c] "password")
 
 es_event_type == "ES_EVENT_TYPE_NOTIFY_DELETEEXTATTR" AND event.deleteextattr.extattr ENDSWITH "apple.quarantine"
 
@@ -21,7 +22,7 @@ event.exec.target.is_adhoc_signed AND event.exec.target.euid == 0
 ```
 
 * A boolean key path can stand on its own, as `is_adhoc_signed` does above. It reads as `== YES`.
-* `event.exec != nil` names an event's type by its payload, as `es_event_type == "ES_EVENT_TYPE_NOTIFY_EXEC"` does.
+* `event.exec != nil` names an event's type by its payload, as `es_event_type == "ES_EVENT_TYPE_NOTIFY_EXEC"` does. A network flow's record has no `es_event_type`, so `event.new_flow != nil` and `event.flow_closed != nil` name its type.
 
 ## Related events (search only)
 

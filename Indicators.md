@@ -13,7 +13,7 @@ Indicators highlight events worth looking at. Each indicator is a [predicate](ht
 
 ## Mac Monitor's own
 
-Pack 1, which ships with 3.2, has 45. Tactics follow ATT&CK v19, which splits Defense Evasion into Stealth and Defense Impairment. A few of their predicates include:
+Pack 2, which ships with 3.3, has 48. Tactics follow ATT&CK v19, which splits Defense Evasion into Stealth and Defense Impairment. A few of their predicates include:
 
 | Indicator | Predicate |
 | --- | --- |
@@ -50,6 +50,26 @@ An indicator on one event, Mach-O written. Save it as a `.json` file and bring i
 }
 ```
 
+## XProtect scans, flows and downloads
+
+An indicator can read what XProtect's rules found in a written file or a script, a network flow, and where the program an exec runs was downloaded from.
+
+```
+event.close != nil AND event.close.yara_scan.rules.@count > event.close.yara_scan.report_only.@count
+event.new_flow != nil AND event.new_flow.remote_hostname == nil AND event.new_flow.remote_address_scope == "public"
+event.exec != nil AND ANY event.exec.where_froms BEGINSWITH "http://"
+```
+
+* **`yara_scan`**, on a close, a rename and an exec: `status`, `xprotect_version`, and the arrays `rules`, `names` and `report_only`.
+* **`event.new_flow`** and **`event.flow_closed`**: `remote_hostname`, `remote_endpoint.address`, `remote_endpoint.port`, `remote_address_scope`, `local_endpoint.address`, `local_endpoint.port`, `url`, `first_party_site`, `direction`, and `source_app`, the app a delegated socket acts for, with keys such as `source_app.signing_id`. `event.flow_closed` also has `bytes_inbound_count` and `bytes_outbound_count`.
+* A flow's record has no `es_event_type`, so its predicate names it with `event.new_flow != nil` or `event.flow_closed != nil`.
+* A close, rename or exec has `yara_scan` only while Settings > General > Enrichment > Scan written files with XProtect's rules is on, or a stream has `--yara-scan`. Flows are recorded while Record network flows is on, or a stream names them or `all`.
+* **`event.exec.where_froms`**: the URLs the program the exec runs was downloaded from, for `ANY`. They're read from the script it runs, or its executable, or the bundle either one is the main executable of.
+* **`.@count`** counts an array of the record, as a number: `event.exec != nil AND event.exec.args.@count > 20`. It compares with a number, or with another field that's a number, such as another array's `.@count`.
+* Under `indicators`, each indicator's `matched` lists the values that made it match. For `ANY` that's the string that decided it, with `!=` as well, and for `.@count` the array's size.
+* Scans, flows and `where_froms` are in the record, so the predicate search and `macmonitor stream --predicate` read them too.
+* An indicator that reads them, or counts with `.@count`, needs Mac Monitor 3.3 or later.
+
 ## Process lineage
 
 An indicator can read the ancestors of an event's process, on any event type it names. The Security Extension tracks them while a trace runs.
@@ -58,15 +78,17 @@ An indicator can read the ancestors of an event's process, on any event type it 
 event.exec != nil AND lineage.origin.signing_id == "com.apple.Terminal"
 event.close != nil AND ANY lineage.paths ENDSWITH "/zsh"
 event.exec != nil AND launched_by.parent.signing_id == "com.apple.Safari"
+event.close != nil AND lineage.process.command_line CONTAINS " -o /tmp/"
 ```
 
 * **`lineage`** follows the processes that forked the event's process. **`launched_by`** follows its [launched-by parents](https://github.com/Brandon7CC/mac-monitor/wiki/Launched-By-Parent), as the process tree shows them, where an XPC service's parent is its host app and not launchd.
 * **One ancestor**: `parent`, `grandparent` and `origin`, the first ancestor below launchd. Each has `executable.path`, `command_line`, `signing_id`, `team_id` and `codesigning_type`.
 * **Every ancestor**, nearest first, for `ANY`: `paths`, `command_lines`, `signing_ids`, `team_ids` and `codesigning_types`. A process is given at most 8 ancestors: its nearest, and the first below launchd.
+* **`lineage.process.command_line`**: the command line of the event's own process. On an exec, that's the program that called exec. The program it starts has `event.exec.command_line`.
 * On an exec, the fields read the ancestors of the program it starts.
 * A field of an ancestor the process doesn't have is `nil`.
 * Only an indicator reads these fields. They aren't in the record, so the predicate search and `macmonitor stream --predicate` refuse them. Exec and fork records list the ancestors as `ancestor_keys`.
-* An indicator that reads them needs Mac Monitor 3.2 or later.
+* An indicator that reads them needs Mac Monitor 3.2 or later, and one that reads `lineage.process.command_line` 3.3 or later.
 
 ## Comparing two fields
 
