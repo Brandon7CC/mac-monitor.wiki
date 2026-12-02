@@ -13,7 +13,7 @@ Indicators highlight events worth looking at. Each indicator is a [predicate](ht
 
 ## Mac Monitor's own
 
-Pack 2, which ships with 3.3, has 48. Tactics follow ATT&CK v19, which splits Defense Evasion into Stealth and Defense Impairment. A few of their predicates include:
+Pack 3, which ships with 3.3, has 48. Tactics follow ATT&CK v19, which splits Defense Evasion into Stealth and Defense Impairment. A few of their predicates include:
 
 | Indicator | Predicate |
 | --- | --- |
